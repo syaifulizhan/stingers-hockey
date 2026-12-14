@@ -126,7 +126,7 @@ export default async function CoachPage() {
         .select("clerk_user_id, full_name, display_name, year, class, role, banned, is_goalkeeper, gender")
         .order("full_name", { ascending: true }),
       supabase.from("news").select("id, title, body, published_at").order("published_at", { ascending: false }).limit(10),
-      supabase.from("tasks").select("id, title, description, assigned_to, due_date, exceptions").order("created_at", { ascending: false }).limit(20),
+      supabase.from("tasks").select("id, title, description, assigned_to, due_date, exceptions").order("created_at", { ascending: false }).limit(40),
       supabase.from("sessions").select("id, title, date, type").order("created_at", { ascending: false }).limit(30),
       supabase.from("attendance").select("session_id, user_id, status"),
       supabase

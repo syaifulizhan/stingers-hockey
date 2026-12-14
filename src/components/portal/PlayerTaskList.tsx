@@ -130,7 +130,7 @@ export default function PlayerTaskList({
                   </div>
                 )}
                 {task.description && (
-                  <p className="mb-2 font-sans text-sm text-muted">{task.description}</p>
+                  <p className="mb-2 whitespace-pre-line font-sans text-sm text-muted">{task.description}</p>
                 )}
                 {task.due_date && (
                   <p className="mb-3 font-sans text-xs text-muted">Tarikh akhir: {task.due_date}</p>
