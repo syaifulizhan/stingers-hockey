@@ -1,4 +1,4 @@
-# Program Latihan Cuti (21 Dis 2026 - 2 Jan 2027)
+# Hustle Holiday 2026 - Program Latihan Cuti (21 Dis 2026 - 2 Jan 2027)
 
 Keputusan pemilik (2026-12-14): isi latihan harian untuk semua pemain hoki.my.
 
@@ -14,3 +14,15 @@ Keputusan pemilik (2026-12-14): isi latihan harian untuk semua pemain hoki.my.
 - Penanda: `created_by = 'program-cuti-dis2026'`. Padam semua:
   `delete from public.tasks where created_by = 'program-cuti-dis2026';`
 - SQL: `supabase/migrations/20261214_program_latihan_cuti.sql` (boleh dijalankan semula).
+
+## Notifikasi (2026-12-14)
+
+- Cron `keep-alive` dialih ke `0 22 * * *` UTC = 6 pagi MYT (masa latihan keluar).
+  Ia memanggil `hebahkanLatihan` (`src/lib/hebahan-latihan.ts`):
+  1. tugasan umum yang baru keluar (36 jam lepas) tanpa notifikasi -> cipta notifikasi broadcast `push_pending = true`;
+  2. semua notifikasi broadcast `push_pending` -> push ke PEMAIN sahaja (role member, tidak diban), kemudian tanda selesai.
+- Notifikasi pertama: "Selamat datang ke Hustle Holiday 2026!" (`ref_type = 'program'`,
+  `ref_id = 'hustle-holiday-2026'`) - senarai latihan, peringatan, amaran MSSD.
+- Pemain yang hidupkan notifikasi buat kali pertama terus menerima push selamat datang
+  (`hantarSelamatDatang`, program dalam 30 hari lepas).
+- SQL: `supabase/migrations/20261214_hustle_holiday_notifikasi.sql`.
