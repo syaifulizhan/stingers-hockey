@@ -26,3 +26,14 @@ Keputusan pemilik (2026-12-14): isi latihan harian untuk semua pemain hoki.my.
 - Pemain yang hidupkan notifikasi buat kali pertama terus menerima push selamat datang
   (`hantarSelamatDatang`, program dalam 30 hari lepas).
 - SQL: `supabase/migrations/20261214_hustle_holiday_notifikasi.sql`.
+
+## Jurulatih boleh buat sendiri (2026-12-14)
+
+Keputusan pemilik: apa yang dibuat untuk Hustle Holiday mesti boleh dibuat jurulatih dari portal.
+
+- Borang "Beri Tugasan" ada medan **Tarikh keluar** (pilihan). Kosong = keluar sekarang +
+  notifikasi + push serta-merta. Ada tarikh = `created_at` 6 pagi MYT hari itu; pemain tidak
+  nampak hingga masa itu; cron 6 pagi hebah notifikasi + push (umum: semua pemain; individu: ahli itu).
+- Tarikh akhir mesti >= tarikh keluar (disemak di borang dan API).
+- Senarai tugasan jurulatih tunjuk label **Dijadualkan <tarikh>** untuk tugasan belum keluar.
+- Program berbilang hari = cipta satu tugasan setiap hari dengan tarikh keluar masing-masing.

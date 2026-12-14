@@ -3,6 +3,8 @@ import { auth } from "@clerk/nextjs/server";
 import { z } from "zod";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { requireCoachApi } from "@/lib/portal-guard";
+import { pushKepadaPemain } from "@/lib/hebahan-latihan";
+import { sendPush } from "@/lib/push";
 
 // Coach cipta tugasan. assignedTo kosong = semua ahli.
 // Pengecualian dalam tugasan umum: ahli + arahan/limit khas.
@@ -11,13 +13,26 @@ const exceptionSchema = z
   .max(50)
   .optional();
 
-const schema = z.object({
-  title: z.string().trim().min(1, { message: "Tajuk diperlukan." }).max(200),
-  description: z.string().trim().max(2000).optional().or(z.literal("")),
-  dueDate: z.string().optional().or(z.literal("")),
-  assignedTo: z.string().optional().or(z.literal("")),
-  exceptions: exceptionSchema,
-});
+const tarikh = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+const schema = z
+  .object({
+    title: z.string().trim().min(1, { message: "Tajuk diperlukan." }).max(200),
+    description: z.string().trim().max(2000).optional().or(z.literal("")),
+    dueDate: z.string().optional().or(z.literal("")),
+    assignedTo: z.string().optional().or(z.literal("")),
+    exceptions: exceptionSchema,
+    // Tarikh keluar: tugasan disorok daripada pemain hingga 6 pagi MYT hari itu,
+    // kemudian cron harian (keep-alive, 6 pagi) hebah notifikasi + push.
+    releaseDate: tarikh.optional().or(z.literal("")),
+  })
+  .refine((d) => !d.releaseDate || !d.dueDate || d.dueDate >= d.releaseDate, {
+    message: "Tarikh akhir mesti sama atau selepas tarikh keluar.",
+    path: ["dueDate"],
+  });
+
+// 6 pagi MYT pada tarikh keluar, sama dengan jadual cron hebahan.
+const masaKeluar = (date: string) => new Date(`${date}T06:00:00+08:00`);
 
 export async function POST(request: Request) {
   // GATE ALLOWLIST — akaun mesti diluluskan admin sebelum apa-apa data disentuh.
@@ -44,6 +59,8 @@ export async function POST(request: Request) {
     );
   }
   const d = parsed.data;
+  const keluar = d.releaseDate ? masaKeluar(d.releaseDate) : null;
+  const dijadual = !!keluar && keluar.getTime() > Date.now();
 
   const supabase = await createServerSupabase();
   const { data: created, error } = await supabase
@@ -56,6 +73,7 @@ export async function POST(request: Request) {
       // Pengecualian hanya untuk tugasan umum (Semua ahli).
       exceptions: d.assignedTo ? [] : d.exceptions ?? [],
       created_by: userId,
+      ...(dijadual ? { created_at: keluar.toISOString() } : {}),
     })
     .select("id")
     .maybeSingle();
@@ -68,6 +86,9 @@ export async function POST(request: Request) {
     );
   }
 
+  // Dijadualkan: notifikasi + push dibuat oleh cron pada hari keluar.
+  if (dijadual) return NextResponse.json({ ok: true, dijadual: true });
+
   // Notifikasi (kepada ahli tertentu, atau broadcast jika "Semua ahli").
   // ref_* supaya notifikasi turut terpadam bila tugasan dipadam.
   await supabase.from("notifications").insert({
@@ -77,6 +98,16 @@ export async function POST(request: Request) {
     ref_type: "task",
     ref_id: created?.id ?? null,
   });
+
+  // Push serta-merta ke telefon (ahli tertentu, atau semua pemain).
+  try {
+    const push = { title: `Tugasan baharu: ${d.title}`, body: "Buka Tugasan Latihan.", url: "/portal/dashboard" };
+    if (d.assignedTo) await sendPush(supabase, { userIds: [d.assignedTo], ...push });
+    else await pushKepadaPemain(supabase, push);
+  } catch (err) {
+    // Tugasan sudah tersimpan; kegagalan push tidak menggagalkannya.
+    console.error("[coach/task] push gagal:", err);
+  }
 
   return NextResponse.json({ ok: true });
 }

@@ -14,6 +14,7 @@ export default function TaskForm({ members }: { members: Member[] }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [dueDate, setDueDate] = useState("");
+  const [releaseDate, setReleaseDate] = useState("");
   const [assignedTo, setAssignedTo] = useState("");
   const [exceptions, setExceptions] = useState<TaskException[]>([]);
   const [saving, setSaving] = useState(false);
@@ -26,6 +27,10 @@ export default function TaskForm({ members }: { members: Member[] }) {
       setError("Tajuk diperlukan.");
       return;
     }
+    if (releaseDate && dueDate && dueDate < releaseDate) {
+      setError("Tarikh akhir mesti sama atau selepas tarikh keluar.");
+      return;
+    }
     setSaving(true);
     try {
       const res = await fetch("/api/portal/coach/task", {
@@ -35,6 +40,7 @@ export default function TaskForm({ members }: { members: Member[] }) {
           title,
           description,
           dueDate,
+          releaseDate,
           assignedTo,
           // Pengecualian hanya untuk tugasan umum (Semua ahli).
           exceptions: assignedTo ? [] : exceptions,
@@ -52,6 +58,7 @@ export default function TaskForm({ members }: { members: Member[] }) {
     setTitle("");
     setDescription("");
     setDueDate("");
+    setReleaseDate("");
     setAssignedTo("");
     setExceptions([]);
     setSaving(false);
@@ -73,7 +80,19 @@ export default function TaskForm({ members }: { members: Member[] }) {
         value={description}
         onChange={(e) => setDescription(e.target.value)}
       />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div>
+          <label className="mb-1.5 block font-sans text-xs text-muted">Tarikh keluar (pilihan)</label>
+          <input
+            type="date"
+            className={inputCls}
+            value={releaseDate}
+            onChange={(e) => setReleaseDate(e.target.value)}
+          />
+          <p className="mt-1 font-sans text-[0.65rem] text-muted">
+            Kosong = keluar sekarang. Ada tarikh = pemain nampak 6 pagi hari itu + notifikasi automatik.
+          </p>
+        </div>
         <div>
           <label className="mb-1.5 block font-sans text-xs text-muted">Tarikh akhir (pilihan)</label>
           <input
