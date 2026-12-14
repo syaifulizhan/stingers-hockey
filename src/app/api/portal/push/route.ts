@@ -3,6 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 import { z } from "zod";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { requireApprovedApi } from "@/lib/portal-guard";
+import { hantarSelamatDatang } from "@/lib/hebahan-latihan";
 
 // Simpan langganan push pengguna semasa.
 const schema = z.object({
@@ -30,6 +31,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Data tidak sah." }, { status: 422 });
   }
   const supabase = await createServerSupabase();
+  // Langganan pertama pengguna ini? Jika ya, terus hantar hebahan program aktif.
+  const { count: sedia } = await supabase
+    .from("push_subscriptions")
+    .select("id", { head: true, count: "exact" })
+    .eq("user_id", userId);
   const { error } = await supabase.from("push_subscriptions").upsert(
     {
       user_id: userId,
@@ -42,6 +48,14 @@ export async function POST(request: Request) {
   if (error) {
     console.error("[push] simpan gagal:", error.message);
     return NextResponse.json({ ok: false, error: "Gagal simpan langganan." }, { status: 500 });
+  }
+  if (sedia === 0) {
+    try {
+      await hantarSelamatDatang(supabase, userId);
+    } catch (err) {
+      // Langganan sudah tersimpan; kegagalan push selamat datang tidak menggagalkannya.
+      console.error("[push] selamat datang gagal:", err);
+    }
   }
   return NextResponse.json({ ok: true });
 }

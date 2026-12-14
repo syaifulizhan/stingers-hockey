@@ -139,7 +139,7 @@ export default function NotificationBell() {
                     <>
                       <p className="font-sans text-sm font-medium text-paper">{n.title}</p>
                       {n.body && (
-                        <p className="mt-0.5 font-sans text-xs text-muted">{n.body}</p>
+                        <p className="mt-0.5 whitespace-pre-line font-sans text-xs text-muted">{n.body}</p>
                       )}
                       <p className="mt-1 font-sans text-[0.65rem] text-muted">
                         {new Date(n.created_at).toLocaleString("ms-MY", {

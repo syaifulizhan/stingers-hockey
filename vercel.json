@@ -6,7 +6,7 @@
   "crons": [
     {
       "path": "/api/cron/keep-alive",
-      "schedule": "0 6 * * *"
+      "schedule": "0 22 * * *"
     },
     {
       "path": "/api/seo/auto-boost",

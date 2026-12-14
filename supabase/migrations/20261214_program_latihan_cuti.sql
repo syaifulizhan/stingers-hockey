@@ -1,7 +1,7 @@
 insert into public.tasks (title, description, due_date, assigned_to, created_by, created_at)
 select v.title, v.description, v.d, null, 'program-cuti-dis2026', (v.d::text || ' 06:00:00+08')::timestamptz
 from (values
-('2026-12-21'::date, '21 Dis (Isnin) | Hari 1: Asas Daya Tahan', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2026-12-21'::date, '21 Dis (Isnin) | Hari 1: Asas Daya Tahan', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 PANAS BADAN (10 min): jog ringan 3 min, high knees, butt kicks, lunges berjalan, putar pinggul dan bahu.
 
 1) STAMINA (15 min): larian berterusan 12 minit pada kadar selesa (masih boleh bercakap). Catat jarak.
@@ -15,7 +15,7 @@ SEJUK BADAN (5 min): regangan hamstring, quad, betis, pinggul; tahan 30 saat set
 HANTAR: video 20-30 saat (drill pilihan) ATAU catatan masa/ulangan + 1 perkara yang anda perbaiki hari ini.
 
 KESELAMATAN: minum air; berhenti jika sakit atau pening; pukul bola ke dinding hanya bila tiada orang di sekeliling.'),
-('2026-12-22'::date, '22 Dis (Selasa) | Hari 2: Kelajuan', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2026-12-22'::date, '22 Dis (Selasa) | Hari 2: Kelajuan', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 PANAS BADAN (10 min): jog ringan 3 min, high knees, butt kicks, lunges berjalan, putar pinggul dan bahu.
 
 1) STAMINA (15 min): pecut 10 x 20 m, rehat dengan berjalan balik ke garisan mula.
@@ -29,7 +29,7 @@ SEJUK BADAN (5 min): regangan hamstring, quad, betis, pinggul; tahan 30 saat set
 HANTAR: video 20-30 saat (drill pilihan) ATAU catatan masa/ulangan + 1 perkara yang anda perbaiki hari ini.
 
 KESELAMATAN: minum air; berhenti jika sakit atau pening; pukul bola ke dinding hanya bila tiada orang di sekeliling.'),
-('2026-12-23'::date, '23 Dis (Rabu) | Hari 3: Teknik (Ringan)', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2026-12-23'::date, '23 Dis (Rabu) | Hari 3: Teknik (Ringan)', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 PANAS BADAN (10 min): jog ringan 3 min, high knees, butt kicks, lunges berjalan, putar pinggul dan bahu.
 
 1) STAMINA (15 min): jalan laju atau jog ringan 15 minit.
@@ -43,7 +43,7 @@ SEJUK BADAN (5 min): regangan hamstring, quad, betis, pinggul; tahan 30 saat set
 HANTAR: video 20-30 saat (drill pilihan) ATAU catatan masa/ulangan + 1 perkara yang anda perbaiki hari ini.
 
 KESELAMATAN: minum air; berhenti jika sakit atau pening; pukul bola ke dinding hanya bila tiada orang di sekeliling.'),
-('2026-12-24'::date, '24 Dis (Khamis) | Hari 4: Interval', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2026-12-24'::date, '24 Dis (Khamis) | Hari 4: Interval', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 PANAS BADAN (10 min): jog ringan 3 min, high knees, butt kicks, lunges berjalan, putar pinggul dan bahu.
 
 1) STAMINA (15 min): interval 30-30: lari laju 30 saat, jalan 30 saat. Ulang 10 kali.
@@ -57,7 +57,7 @@ SEJUK BADAN (5 min): regangan hamstring, quad, betis, pinggul; tahan 30 saat set
 HANTAR: video 20-30 saat (drill pilihan) ATAU catatan masa/ulangan + 1 perkara yang anda perbaiki hari ini.
 
 KESELAMATAN: minum air; berhenti jika sakit atau pening; pukul bola ke dinding hanya bila tiada orang di sekeliling.'),
-('2026-12-25'::date, '25 Dis (Jumaat) | Hari 5: Pemulihan Aktif + Teknik (45 min)', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2026-12-25'::date, '25 Dis (Jumaat) | Hari 5: Pemulihan Aktif + Teknik (45 min)', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 PANAS BADAN (10 min): jog ringan 3 min, high knees, butt kicks, lunges berjalan, putar pinggul dan bahu.
 
 Hari ringan. Boleh buat pagi atau petang.
@@ -73,7 +73,7 @@ SEJUK BADAN (5 min): regangan hamstring, quad, betis, pinggul; tahan 30 saat set
 HANTAR: video 20-30 saat (drill pilihan) ATAU catatan masa/ulangan + 1 perkara yang anda perbaiki hari ini.
 
 KESELAMATAN: minum air; berhenti jika sakit atau pening; pukul bola ke dinding hanya bila tiada orang di sekeliling.'),
-('2026-12-26'::date, '26 Dis (Sabtu) | Hari 6: UJI KENDIRI 1', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2026-12-26'::date, '26 Dis (Sabtu) | Hari 6: UJI KENDIRI 1', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 PANAS BADAN (10 min): jog ringan 3 min, high knees, butt kicks, lunges berjalan, putar pinggul dan bahu.
 
 Rekod nombor anda. Ia akan dibanding dengan Uji Kendiri 2 pada 2 Jan.
@@ -90,7 +90,7 @@ SEJUK BADAN (5 min): regangan hamstring, quad, betis, pinggul; tahan 30 saat set
 HANTAR (WAJIB): semua 6 nombor dalam catatan.
 
 KESELAMATAN: minum air; berhenti jika sakit atau pening; pukul bola ke dinding hanya bila tiada orang di sekeliling.'),
-('2026-12-27'::date, '27 Dis (Ahad) | Hari 7: REHAT AKTIF', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2026-12-27'::date, '27 Dis (Ahad) | Hari 7: REHAT AKTIF', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 
 Hari ini tiada latihan berat. Badan membina kekuatan semasa berehat.
 
@@ -103,7 +103,7 @@ Hari ini tiada latihan berat. Badan membina kekuatan semasa berehat.
 
 HANTAR: 3 perkara daripada klip + 3 skor anda.
 '),
-('2026-12-28'::date, '28 Dis (Isnin) | Hari 8: Daya Tahan +', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2026-12-28'::date, '28 Dis (Isnin) | Hari 8: Daya Tahan +', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 PANAS BADAN (10 min): jog ringan 3 min, high knees, butt kicks, lunges berjalan, putar pinggul dan bahu.
 
 1) STAMINA (18 min): larian berterusan 15 minit (3 minit lebih daripada Hari 1). Catat jarak.
@@ -117,7 +117,7 @@ SEJUK BADAN (5 min): regangan hamstring, quad, betis, pinggul; tahan 30 saat set
 HANTAR: video 20-30 saat (drill pilihan) ATAU catatan masa/ulangan + 1 perkara yang anda perbaiki hari ini.
 
 KESELAMATAN: minum air; berhenti jika sakit atau pening; pukul bola ke dinding hanya bila tiada orang di sekeliling.'),
-('2026-12-29'::date, '29 Dis (Selasa) | Hari 9: Kelajuan +', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2026-12-29'::date, '29 Dis (Selasa) | Hari 9: Kelajuan +', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 PANAS BADAN (10 min): jog ringan 3 min, high knees, butt kicks, lunges berjalan, putar pinggul dan bahu.
 
 1) STAMINA (15 min): pecut 12 x 20 m, kemudian 4 x 40 m. Rehat berjalan balik.
@@ -131,7 +131,7 @@ SEJUK BADAN (5 min): regangan hamstring, quad, betis, pinggul; tahan 30 saat set
 HANTAR: video 20-30 saat (drill pilihan) ATAU catatan masa/ulangan + 1 perkara yang anda perbaiki hari ini.
 
 KESELAMATAN: minum air; berhenti jika sakit atau pening; pukul bola ke dinding hanya bila tiada orang di sekeliling.'),
-('2026-12-30'::date, '30 Dis (Rabu) | Hari 10: Teknik (Ringan)', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2026-12-30'::date, '30 Dis (Rabu) | Hari 10: Teknik (Ringan)', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 PANAS BADAN (10 min): jog ringan 3 min, high knees, butt kicks, lunges berjalan, putar pinggul dan bahu.
 
 1) STAMINA (15 min): jog 15 minit, tambah 4 x 15 saat langkah laju di hujung.
@@ -145,7 +145,7 @@ SEJUK BADAN (5 min): regangan hamstring, quad, betis, pinggul; tahan 30 saat set
 HANTAR: video 20-30 saat (drill pilihan) ATAU catatan masa/ulangan + 1 perkara yang anda perbaiki hari ini.
 
 KESELAMATAN: minum air; berhenti jika sakit atau pening; pukul bola ke dinding hanya bila tiada orang di sekeliling.'),
-('2026-12-31'::date, '31 Dis (Khamis) | Hari 11: Interval +', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2026-12-31'::date, '31 Dis (Khamis) | Hari 11: Interval +', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 PANAS BADAN (10 min): jog ringan 3 min, high knees, butt kicks, lunges berjalan, putar pinggul dan bahu.
 
 1) STAMINA (15 min): interval 30-30 x 14 (Hari 4 = 10 kali).
@@ -159,7 +159,7 @@ SEJUK BADAN (5 min): regangan hamstring, quad, betis, pinggul; tahan 30 saat set
 HANTAR: video 20-30 saat (drill pilihan) ATAU catatan masa/ulangan + 1 perkara yang anda perbaiki hari ini.
 
 KESELAMATAN: minum air; berhenti jika sakit atau pening; pukul bola ke dinding hanya bila tiada orang di sekeliling.'),
-('2027-01-01'::date, '1 Jan (Jumaat) | Hari 12: Tahun Baru - Pemulihan Aktif + Matlamat (45 min)', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2027-01-01'::date, '1 Jan (Jumaat) | Hari 12: Tahun Baru - Pemulihan Aktif + Matlamat (45 min)', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 PANAS BADAN (10 min): jog ringan 3 min, high knees, butt kicks, lunges berjalan, putar pinggul dan bahu.
 
 Hari ringan. Boleh buat pagi atau petang.
@@ -175,7 +175,7 @@ SEJUK BADAN (5 min): regangan hamstring, quad, betis, pinggul; tahan 30 saat set
 HANTAR: 3 matlamat 2027 anda.
 
 KESELAMATAN: minum air; berhenti jika sakit atau pening; pukul bola ke dinding hanya bila tiada orang di sekeliling.'),
-('2027-01-02'::date, '2 Jan (Sabtu) | Hari 13: UJI KENDIRI 2', 'Program Latihan Cuti Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
+('2027-01-02'::date, '2 Jan (Sabtu) | Hari 13: UJI KENDIRI 2', 'Program Hustle Holiday Stingers (21 Dis - 2 Jan). Peralatan: kayu, bola, 4-6 kon atau botol, dinding.
 PANAS BADAN (10 min): jog ringan 3 min, high knees, butt kicks, lunges berjalan, putar pinggul dan bahu.
 
 Ulang ujian 26 Dis dengan cara yang SAMA, kemudian banding.
