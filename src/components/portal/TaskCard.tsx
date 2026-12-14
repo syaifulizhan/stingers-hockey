@@ -146,7 +146,7 @@ export default function TaskCard({
       <div className="rounded-xl border border-line bg-bg-soft/50 p-5">
         <h3 className="font-sans text-base font-semibold text-paper">{task.title}</h3>
         {task.description && (
-          <p className="mt-1 font-sans text-sm text-muted">{task.description}</p>
+          <p className="mt-1 whitespace-pre-line font-sans text-sm text-muted">{task.description}</p>
         )}
         {task.due_date && (
           <p className="mt-2 inline-flex items-center gap-1.5 font-sans text-xs text-muted">
@@ -165,7 +165,7 @@ export default function TaskCard({
           <div>
             <h3 className="font-sans text-base font-semibold text-paper">{task.title}</h3>
             {task.description && (
-              <p className="mt-1 font-sans text-sm text-muted">{task.description}</p>
+              <p className="mt-1 whitespace-pre-line font-sans text-sm text-muted">{task.description}</p>
             )}
             {task.due_date && (
               <p className="mt-2 inline-flex items-center gap-1.5 font-sans text-xs text-muted">

@@ -50,6 +50,7 @@ type TaskRow = {
   due_date: string | null;
   assigned_to: string | null;
   exceptions: { uid: string; note: string }[] | null;
+  created_at: string;
 };
 type SubmissionRow = {
   task_id: string;
@@ -69,6 +70,10 @@ export const dynamic = "force-dynamic";
 // Berita "Baru" = diterbitkan dalam 7 hari lepas.
 const isBaru = (publishedAt: string) =>
   Date.now() - new Date(publishedAt).getTime() < 7 * 24 * 60 * 60 * 1000;
+
+// Tugasan berjadual (created_at masa depan) hanya muncul kepada pemain pada
+// masanya, cth program latihan harian yang dimasukkan sekali gus.
+const isReleased = (createdAt: string) => new Date(createdAt).getTime() <= Date.now();
 
 export default async function DashboardPage() {
   // GATE: wajib log masuk DAN diluluskan admin. Redirect jika tidak.
@@ -112,7 +117,8 @@ export default async function DashboardPage() {
   const role = (profile?.role as string) ?? "member";
   const isCoachOrAdmin = role === "coach" || role === "admin";
   const news = (newsRes.data ?? []) as unknown as NewsRow[];
-  const tasks = (tasksRes.data ?? []) as unknown as TaskRow[];
+  const allTasks = (tasksRes.data ?? []) as unknown as TaskRow[];
+  const tasks = isCoachOrAdmin ? allTasks : allTasks.filter((t) => isReleased(t.created_at));
   const submissions = (subsRes.data ?? []) as unknown as SubmissionRow[];
   const attendance = (attRes.data ?? []) as unknown as AttendanceRow[];
 

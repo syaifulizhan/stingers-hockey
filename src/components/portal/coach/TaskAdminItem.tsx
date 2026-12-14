@@ -216,7 +216,7 @@ export default function TaskAdminItem({
             </div>
           )}
           {task.description && (
-            <p className="mb-3 font-sans text-xs text-muted">{task.description}</p>
+            <p className="mb-3 whitespace-pre-line font-sans text-xs text-muted">{task.description}</p>
           )}
 
           {/* Arahan khas (pengecualian) — jurulatih nampak semua */}
