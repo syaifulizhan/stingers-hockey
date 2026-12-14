@@ -47,6 +47,7 @@ type TaskRow = {
   assigned_to: string | null;
   due_date: string | null;
   exceptions: { uid: string; note: string }[];
+  created_at: string;
 };
 type SessionRow = { id: string; title: string; date: string | null; type: string };
 type AttendanceRow = { session_id: string; user_id: string; status: string };
@@ -109,6 +110,17 @@ async function bacaLegasi(supabase: Awaited<ReturnType<typeof createServerSupaba
 }
 
 // Tamat = lepas 11:59:59pm waktu Malaysia (+08:00) pada tarikh akhir.
+// Tugasan berjadual: belum keluar kepada pemain (created_at masa depan).
+const scheduledFor = (t: TaskRow) =>
+  new Date(t.created_at).getTime() > Date.now()
+    ? new Date(t.created_at).toLocaleString("ms-MY", {
+        day: "numeric",
+        month: "short",
+        hour: "numeric",
+        minute: "2-digit",
+        timeZone: "Asia/Kuala_Lumpur",
+      })
+    : null;
 const isPastDue = (t: TaskRow) => !!t.due_date && Date.now() > myEndOfDay(t.due_date);
 
 export default async function CoachPage() {
@@ -126,7 +138,7 @@ export default async function CoachPage() {
         .select("clerk_user_id, full_name, display_name, year, class, role, banned, is_goalkeeper, gender")
         .order("full_name", { ascending: true }),
       supabase.from("news").select("id, title, body, published_at").order("published_at", { ascending: false }).limit(10),
-      supabase.from("tasks").select("id, title, description, assigned_to, due_date, exceptions").order("created_at", { ascending: false }).limit(40),
+      supabase.from("tasks").select("id, title, description, assigned_to, due_date, exceptions, created_at").order("created_at", { ascending: false }).limit(40),
       supabase.from("sessions").select("id, title, date, type").order("created_at", { ascending: false }).limit(30),
       supabase.from("attendance").select("session_id, user_id, status"),
       supabase
@@ -568,6 +580,7 @@ export default async function CoachPage() {
                         summary={taskSummary(t)}
                         submissions={subsByTask.get(t.id) ?? []}
                         archived={isPastDue(t)}
+                        scheduledFor={scheduledFor(t)}
                         defaultOpen={!isPastDue(t)}
                       />
                     ))}

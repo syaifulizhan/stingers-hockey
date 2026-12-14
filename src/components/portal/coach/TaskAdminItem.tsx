@@ -46,6 +46,7 @@ export default function TaskAdminItem({
   submissions = [],
   defaultOpen = false,
   archived = false,
+  scheduledFor = null,
 }: {
   task: Task;
   members: Member[];
@@ -54,6 +55,7 @@ export default function TaskAdminItem({
   submissions?: Sub[];
   defaultOpen?: boolean;
   archived?: boolean;
+  scheduledFor?: string | null;
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(defaultOpen);
@@ -186,7 +188,14 @@ export default function TaskAdminItem({
           </span>
         </span>
         <span className="flex shrink-0 items-center gap-2">
-          {archived ? (
+          {scheduledFor ? (
+            <span
+              title={`Keluar kepada pemain: ${scheduledFor}`}
+              className="rounded-full border border-amber/50 px-2 py-0.5 font-sans text-[0.6rem] font-bold uppercase tracking-wide text-amber"
+            >
+              Dijadualkan {scheduledFor}
+            </span>
+          ) : archived ? (
             <span className="rounded-full border border-line px-2 py-0.5 font-sans text-[0.6rem] font-bold uppercase tracking-wide text-muted">
               Tamat
             </span>

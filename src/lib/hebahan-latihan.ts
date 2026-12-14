@@ -17,42 +17,76 @@ async function idPemain(supabase: SupabaseClient): Promise<string[]> {
   return (data ?? []).map((u) => u.clerk_user_id as string);
 }
 
+type TugasanKeluar = {
+  id: string;
+  title: string;
+  created_at: string;
+  due_date: string | null;
+  assigned_to: string | null;
+};
+
+const bodyTugasan = (t: TugasanKeluar) =>
+  t.due_date
+    ? `Buka Tugasan Latihan. Hantar bukti sebelum 11:59 malam, ${t.due_date}.`
+    : "Buka Tugasan Latihan.";
+
 // Cipta notifikasi untuk tugasan berjadual yang baru keluar (created_at telah tiba).
+// Tugasan umum -> broadcast push_pending (dihantar kepada pemain di bawah);
+// tugasan individu -> notifikasi + push terus kepada ahli itu.
 async function notifikasiTugasanBaru(supabase: SupabaseClient, now: Date): Promise<number> {
-  const { data: tasks, error } = await supabase
+  const { data, error } = await supabase
     .from("tasks")
-    .select("id, title, created_at")
-    .is("assigned_to", null)
+    .select("id, title, created_at, due_date, assigned_to")
     .lte("created_at", now.toISOString())
     .gt("created_at", new Date(now.getTime() - TETINGKAP_MS).toISOString());
   if (error) throw new Error(`tugasan: ${error.message}`);
-  if (!tasks?.length) return 0;
+  const tasks = (data ?? []) as TugasanKeluar[];
+  if (tasks.length === 0) return 0;
 
-  const ids = tasks.map((t) => t.id as string);
   const { data: ada, error: e2 } = await supabase
     .from("notifications")
     .select("ref_id")
     .eq("ref_type", "task")
-    .in("ref_id", ids);
+    .in("ref_id", tasks.map((t) => t.id));
   if (e2) throw new Error(`notifikasi sedia ada: ${e2.message}`);
   const sudah = new Set((ada ?? []).map((n) => n.ref_id as string));
 
-  const baharu = tasks
-    .filter((t) => !sudah.has(t.id as string))
-    .map((t) => ({
-      user_id: null,
-      title: `Latihan hari ini: ${t.title as string}`,
-      body: "Buka Tugasan Latihan. Hantar bukti sebelum 11:59 malam ini.",
+  const baharu = tasks.filter((t) => !sudah.has(t.id));
+  if (baharu.length === 0) return 0;
+  const { error: e3 } = await supabase.from("notifications").insert(
+    baharu.map((t) => ({
+      user_id: t.assigned_to,
+      title: `Latihan hari ini: ${t.title}`,
+      body: bodyTugasan(t),
       link: "/portal/dashboard",
       ref_type: "task",
-      ref_id: t.id as string,
-      created_at: t.created_at as string,
-      push_pending: true,
-    }));
-  if (baharu.length === 0) return 0;
-  const { error: e3 } = await supabase.from("notifications").insert(baharu);
+      ref_id: t.id,
+      created_at: t.created_at,
+      push_pending: t.assigned_to === null,
+    }))
+  );
   if (e3) throw new Error(`cipta notifikasi: ${e3.message}`);
+
+  for (const t of baharu.filter((x) => x.assigned_to !== null)) {
+    await sendPush(supabase, {
+      userIds: [t.assigned_to as string],
+      title: `Latihan hari ini: ${t.title}`,
+      body: bodyTugasan(t),
+      url: "/portal/dashboard",
+    });
+  }
   return baharu.length;
+}
+
+// Push kepada semua pemain (bukan jurulatih/admin).
+export async function pushKepadaPemain(
+  supabase: SupabaseClient,
+  opts: { title: string; body?: string; url?: string }
+): Promise<void> {
+  const pemain = await idPemain(supabase);
+  // sendPush menganggap senarai kosong = SEMUA; jangan panggil tanpa pemain.
+  if (pemain.length === 0) return;
+  await sendPush(supabase, { userIds: pemain, ...opts });
 }
 
 // Hantar push untuk setiap notifikasi broadcast yang ditanda push_pending,
@@ -69,17 +103,12 @@ async function hantarPushTertunda(supabase: SupabaseClient, now: Date): Promise<
   const items = (data ?? []) as Notif[];
   if (items.length === 0) return 0;
 
-  const pemain = await idPemain(supabase);
-  // sendPush menganggap senarai kosong = SEMUA; jangan panggil tanpa pemain.
-  if (pemain.length > 0) {
-    for (const n of items) {
-      await sendPush(supabase, {
-        userIds: pemain,
-        title: n.title,
-        body: (n.body ?? "").split("\n")[0],
-        url: n.link ?? "/portal/dashboard",
-      });
-    }
+  for (const n of items) {
+    await pushKepadaPemain(supabase, {
+      title: n.title,
+      body: (n.body ?? "").split("\n")[0],
+      url: n.link ?? "/portal/dashboard",
+    });
   }
   const { error: e2 } = await supabase
     .from("notifications")
