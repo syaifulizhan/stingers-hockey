@@ -30,8 +30,8 @@ jobs:
 
       - name: Commit & push
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name "Syaiful Izhan"
+          git config user.email "286102471+syaifulizhan@users.noreply.github.com"
           # Tanpa pengawal ini, `git commit` gagal dengan "nothing to commit"
           # dan menggagalkan seluruh job apabila timestamp tidak berubah.
           if git diff --quiet -- .github/last-activity.txt; then
